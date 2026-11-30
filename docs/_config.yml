@@ -1,0 +1,8 @@
+remote_theme: krill-software/docs-theme@v4.3
+plugins:
+  - jekyll-remote-theme
+
+title: Script Editor
+slug: script-editor
+brand: script-editor
+version: 0.1.0

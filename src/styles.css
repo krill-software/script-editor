@@ -1,0 +1,215 @@
+/* Script-editor app-specific tokens. Palette, type tokens, and fonts all
+ * come from @krill-software/desktop-ui. */
+:root {
+  --fm-font-size: 14px;
+  --fm-line-height: 1.6;
+  --fm-pad-y: clamp(24px, 4vh, 56px);
+  --fm-pad-x: 24px;
+}
+
+html, body {
+  font-family: var(--fm-mono);
+  font-size: var(--fm-font-size);
+  line-height: var(--fm-line-height);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "calt" 1, "liga" 1;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior: none;
+}
+
+body {
+  cursor: default;
+}
+
+#viewport {
+  display: flex;
+  flex-direction: column;
+}
+
+#editor-root {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Editor ----------------------------------------------------------- */
+
+.cm-editor {
+  height: 100%;
+  background: transparent;
+  color: var(--fm-text);
+  font-size: var(--fm-font-size);
+  line-height: var(--fm-line-height);
+}
+
+.cm-editor.cm-focused {
+  outline: none;
+}
+
+.cm-editor .cm-scroller {
+  font-family: var(--fm-mono);
+  overflow: auto;
+  padding: var(--fm-pad-y) var(--fm-pad-x) var(--fm-pad-y) 0;
+}
+
+.cm-editor .cm-gutters {
+  background: var(--fm-bg); /* stays opaque over horizontally scrolled code */
+  border-right: none;
+  user-select: none;
+}
+
+.cm-editor .cm-lineNumbers {
+  color: rgba(135, 132, 114, 0.55); /* Artichoke at low alpha */
+}
+
+.cm-editor .cm-lineNumbers .cm-gutterElement {
+  padding: 0 1em 0 var(--fm-pad-x);
+  font-variant-numeric: tabular-nums;
+  min-width: 2ch;
+}
+
+.cm-editor .cm-activeLineGutter {
+  background: transparent;
+  color: var(--fm-accent);
+}
+
+.cm-editor .cm-content {
+  caret-color: var(--fm-accent);
+  padding: 0;
+}
+
+.cm-editor .cm-line {
+  padding: 0;
+}
+
+/* CodeMirror's base theme uses scoped selectors that outrank a bare class
+ * and knows nothing about dark mode, hence !important. */
+.cm-cursor,
+.cm-dropCursor {
+  border-left: 2px solid var(--fm-accent) !important;
+}
+
+.cm-selectionBackground,
+.cm-content ::selection,
+.cm-line ::selection {
+  background: var(--fm-selection) !important;
+}
+
+/* ---- Syntax highlighting ---------------------------------------------- */
+/* Palette only: weight and the two pinks carry the structure. */
+
+.sh-keyword  { font-weight: 700; }
+.sh-string   { color: var(--fm-accent); }
+.sh-variable { color: var(--fm-accent-strong); }
+.sh-comment  { color: var(--fm-muted); }
+.sh-flag     { color: var(--fm-muted); }
+
+/* ---- Lint findings ---------------------------------------------------- */
+/* @codemirror/lint ships red / orange squiggle images; replace them with
+ * palette underlines. Errors get the strong accent, the rest the muted ink. */
+
+.cm-editor .cm-lintRange {
+  background-image: none;
+  padding-bottom: 0;
+  text-decoration: underline wavy var(--fm-muted);
+  text-decoration-skip-ink: none;
+  text-underline-offset: 3px;
+}
+
+.cm-editor .cm-lintRange-error {
+  text-decoration-color: var(--fm-accent-strong);
+}
+
+.cm-editor .cm-tooltip {
+  background: var(--fm-bg);
+  color: var(--fm-text);
+  border: 1px solid var(--fm-rule-strong);
+  border-radius: 4px;
+  font-family: var(--fm-mono);
+  font-size: 12px;
+}
+
+.cm-editor .cm-diagnostic {
+  padding: 6px 10px;
+  border-left: 2px solid var(--fm-muted);
+  white-space: pre-wrap;
+}
+
+.cm-editor .cm-diagnostic-error {
+  border-left-color: var(--fm-accent-strong);
+}
+
+/* ---- Environment sidebar ---------------------------------------------- */
+
+.env-panel {
+  padding: 16px 12px;
+  font-family: var(--fm-mono);
+}
+
+.env-header {
+  margin: 0 0 12px;
+  font-size: var(--text-size-xs);
+  font-weight: var(--text-weight-regular);
+  letter-spacing: var(--text-tracking-wide);
+  text-transform: uppercase;
+  color: var(--fm-muted);
+}
+
+.env-row {
+  display: grid;
+  grid-template-columns: 2fr 3fr 22px;
+  gap: 4px;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+/* Inputs reuse desktop-ui's .fm-filter-input; only the density differs. */
+.env-row .fm-filter-input {
+  min-width: 0;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.env-key[aria-invalid="true"] {
+  border-color: var(--fm-accent-strong);
+}
+
+.env-remove,
+.env-add {
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--fm-muted);
+  font-family: var(--fm-mono);
+  cursor: pointer;
+}
+
+.env-remove {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  font-size: var(--text-size-lg);
+  line-height: 1;
+}
+
+.env-add {
+  margin-top: 4px;
+  padding: 4px 8px;
+  font-size: var(--text-size-sm);
+}
+
+.env-remove:hover,
+.env-add:hover {
+  background: var(--fm-rule);
+  color: var(--fm-text);
+}
+
+.env-note {
+  margin: 16px 0 0;
+  font-size: var(--text-size-xs);
+  line-height: var(--text-leading-normal);
+  color: var(--fm-muted);
+}

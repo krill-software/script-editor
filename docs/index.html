@@ -1,0 +1,166 @@
+---
+layout: app
+tagline: a calm shell script editor for Linux
+description: A quiet shell script editor for Linux. Highlights sh, bash, and zsh, shows shellcheck findings as you type, and runs the script in your own terminal.
+og_description: A quiet shell script editor for Linux, with shellcheck built into the page. Free and open source.
+lede: A quiet editor for shell scripts. It highlights sh, bash, and zsh, tells you what shellcheck thinks while you type, and hands the script to your own terminal when you want to run it.
+features_heading: Write it, check it, run it.
+features:
+  - tag: sh · bash · zsh
+    title: Knows the dialect
+    blurb: Read from the shebang, then the file extension. Never a setting. The status line shows which one it picked.
+  - tag: shellcheck
+    title: Findings as you type
+    blurb: A wavy underline where shellcheck objects; hover for the message and the SC code. zsh scripts get a syntax check from zsh itself.
+  - tag: Ctrl + Enter
+    title: Runs in your terminal
+    blurb: Saves, opens a new window of the terminal you already use, runs the script, and leaves the shell open so you can read the output.
+  - tag: NAME=value
+    title: Environment in the sidebar
+    blurb: Set variables for the run without touching the script. They live in a plain .env file next to it, so they work without the app too.
+  - tag: Five colors
+    title: Calm highlighting
+    blurb: Keywords in bold, strings and variables in pink, comments muted. The script stays readable instead of looking like a fruit salad.
+  - tag: Tauri · Rust
+    title: Native Linux
+    blurb: Small binary, real file associations, one script per window. No Electron, no project tree.
+extension: ".sh"
+install_note: Lint needs shellcheck on your system — the .deb recommends it; with the AppImage, install it from your package manager.
+keybindings:
+  - action: Run in terminal
+    keys: Ctrl+Enter
+  - action: Toggle environment sidebar
+    keys: Ctrl+\
+  - action: Save
+    keys: Ctrl+S
+  - action: Font size
+    keys: Ctrl+= / Ctrl+- / Ctrl+0
+mock:
+  filename: deploy.sh
+  dirty: false
+  state: 'Ln 9 · Col 12 · bash · 1 issue'
+---
+<style>
+  /* Mock chrome: menu cluster + window controls, as in the app's titlebar. */
+  .pv-titlebar { position: relative; }
+  .pv-titlebar .pv-menu { display: inline-flex; gap: 2px; align-items: center; }
+  .pv-titlebar .pv-menu-item {
+    padding: 2px 8px; border-radius: 4px;
+    font-family: var(--mono); font-size: 12px; color: var(--ink);
+  }
+  .pv-titlebar .title {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+  }
+  .pv-titlebar .pv-winbtns { display: inline-flex; gap: 2px; align-items: center; letter-spacing: 0; margin-left: auto; }
+  .pv-titlebar .pv-winbtn {
+    width: 22px; height: 22px;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: var(--muted); border-radius: 4px;
+  }
+  .pv-titlebar .pv-winbtn svg { width: 12px; height: 12px; }
+
+  .se-body {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    height: 400px;
+    overflow: hidden;
+    font-family: var(--mono);
+    color: var(--ink);
+  }
+  .se-aux {
+    border-right: 1px solid var(--rule);
+    padding: 16px 12px;
+    font-size: 12px;
+  }
+  .se-aux-head {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .se-row {
+    display: grid;
+    grid-template-columns: 2fr 3fr 14px;
+    gap: 4px;
+    align-items: center;
+    margin-bottom: 4px;
+    color: var(--muted);
+  }
+  .se-row span.f {
+    border: 1px solid var(--rule-strong);
+    border-radius: 4px;
+    padding: 3px 7px;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .se-add { color: var(--muted); padding: 6px 8px; }
+  .se-note { color: var(--muted); font-size: 11px; line-height: 1.45; margin-top: 12px; }
+
+  .se-editor {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    font-size: 14px;
+    line-height: 1.7;
+    padding: 24px 20px 30px 0;
+    min-width: 0;
+  }
+  .se-gutter {
+    text-align: right;
+    color: var(--muted);
+    padding: 0 18px 0 22px;
+    user-select: none;
+    white-space: pre;
+  }
+  .se-code { white-space: pre; margin: 0; overflow: hidden; }
+  .se-code .k { font-weight: 700; }
+  .se-code .s { color: var(--accent); }
+  .se-code .v { color: var(--accent-strong, var(--accent)); }
+  .se-code .c { color: var(--muted); }
+  .se-code .lint {
+    text-decoration: underline wavy var(--muted);
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 720px) {
+    .se-body { grid-template-columns: 1fr; }
+    .se-aux { display: none; }
+  }
+</style>
+<div class="se-body">
+  <div class="se-aux">
+    <div class="se-aux-head">Environment</div>
+    <div class="se-row"><span class="f">TARGET</span><span class="f">staging</span><span>×</span></div>
+    <div class="se-row"><span class="f">DRY_RUN</span><span class="f">1</span><span>×</span></div>
+    <div class="se-add">+ Add variable</div>
+    <div class="se-note">Passed to the script on Run. Stored in deploy.env.</div>
+  </div>
+  <div class="se-editor">
+    <div class="se-gutter">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11</div>
+    <pre class="se-code"><span class="c">#!/usr/bin/env bash</span>
+<span class="c"># Push the build to $TARGET.</span>
+
+set -euo pipefail
+
+<span class="k">if</span> [[ <span class="v">$DRY_RUN</span> == <span class="s">"1"</span> ]]; <span class="k">then</span>
+  echo <span class="s">"dry run: would deploy to <span class="v">$TARGET</span>"</span>
+<span class="k">else</span>
+  rsync <span class="c">-a</span> <span class="lint"><span class="v">$BUILD</span></span><span class="pv-caret"></span> <span class="s">"deploy@<span class="v">$TARGET</span>:/srv/app"</span>
+<span class="k">fi</span>
+</pre>
+  </div>
+</div>
